@@ -1,0 +1,272 @@
+﻿@model PalamutKartvizit.Models.KARTVZ
+
+@if (Model == null)
+{
+    <div style="text-align:center; padding:50px;">
+        <h2>Kartvizit Sistemi</h2>
+        <p>Lütfen geçerli bir bağlantı veya QR kod kullanın.</p>
+    </div>
+}
+else
+{
+    <div class="vcard-wrapper">
+        <div class="container-fluid vcard-container">
+            <div class="row">
+                <div class="col-12 text-center py-3">
+                    <img src="/Image/PalamutLogo.jpg" alt="Palamut Holding" class="logo-qnb">
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 text-center">
+                    <div class="profile-img-container">
+                        <img src="@Model.Image" alt="@Model.Fullname" class="profile-main-logo">
+                    </div>
+                    <h1 class="name">@Model.Fullname</h1>
+                    <p class="title">@Model.InstitutionName <br /> @Model.Duty</p>
+                    <div class="d-flex justify-content-center w-100">
+                        <button class="add-button" onclick="indirVCF()">
+                            <i class="fa-solid fa-user-plus"></i> Kişilere Ekle
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="row px-2">
+                <div class="col-12">
+                    <a href="tel:@Model.PhoneNumber" class="info-row">
+                        <i class="fa-solid fa-phone"></i>
+                        <div class="info-content">
+                            <span class="info-label">Cep Telefon Numarası</span>
+                            <span class="info-text">@Model.PhoneNumber</span>
+                        </div>
+                    </a>
+                    <a href="mailto:@Model.EmailAdress" class="info-row">
+                        <i class="fa-solid fa-envelope"></i>
+                        <div class="info-content">
+                            <span class="info-label">e-Mail</span>
+                            <span class="info-text">@Model.EmailAdress</span>
+                        </div>
+                    </a>
+                    @*   <a href="https://www.google.com/maps/search/?api=1&query=@(Model.Adress + " " + Model.City)" target="_blank" class="info-row"> *@
+                    <a href="https://www.google.com/maps/search/?api=1&query=@(Model.Adress + " " + Model.City)" target="_blank" class="info-row">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <div class="info-content">
+                            <span class="info-label">Adres (Yol Tarifi İçin Tıklayın)</span>
+                            <span class="info-text">@Model.Adress <br /> @Model.City</span>
+                        </div>
+                    </a>
+                    <a href="https://palamutholding.com/" target="_blank" class="info-row border-0">
+                        <i class="fa-solid fa-globe"></i>
+                        <div class="info-content">
+                            <span class="info-label">Websitesi</span>
+                            <span class="info-text">@Model.Website</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<style>
+    .vcard-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100%;
+        width: 100%;
+        background-color: #fcfcfc;
+        padding: 20px;
+    }
+
+    .vcard-container {
+        background: white;
+        width: 100%;
+        max-width: 450px;
+        padding: 40px 30px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        border-radius: 15px;
+    }
+
+    .logo-qnb {
+        width: 100px;
+        margin-bottom: 25px;
+        display: block;
+        margin-left: 0;
+        margin-right: auto;
+    }
+
+    .profile-main-logo {
+        width: 160px;
+        height: 160px;
+        margin: 0 auto 20px;
+        display: block;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    .name {
+        font-size: 24px;
+        font-weight: 500;
+        color: #000;
+        margin-bottom: 10px;
+    }
+
+    .title {
+        font-size: 18px;
+        color: #666;
+        margin-bottom: 8px;
+        font-weight: 400;
+    }
+
+    .sub-title {
+        font-size: 16px;
+        color: #999;
+        margin-bottom: 30px;
+    }
+
+    .add-button {
+        background-color: #2e2753 !important;
+        color: white !important;
+        border: none;
+        padding: 8px 16px !important;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: fit-content !important;
+        min-width: 0 !important;
+        margin: 0 auto 40px auto;
+        transition: transform 0.2s ease, opacity 0.3s;
+    }
+
+
+
+    .info-row {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 15px 0;
+        border-bottom: 1.5px solid #eee;
+        text-decoration: none;
+        color: inherit;
+    }
+
+    .info-content {
+        text-align: left;
+    }
+
+    .info-label {
+        font-size: 13px;
+        color: #999;
+        display: block;
+    }
+
+    .info-text {
+        font-size: 15px;
+        color: #000;
+        font-weight: 600;
+    }
+
+    .info-row:last-child {
+        border-bottom: none;
+    }
+
+    @@media (max-width: 576px) {
+        .vcard-wrapper {
+            padding: 0 !important;
+            align-items: flex-start !important;
+            min-height: 100vh;
+            height: 100%;
+        }
+
+        .vcard-container {
+            max-width: 100% !important;
+            min-height: 100vh;
+            border-radius: 0;
+            padding: 30px 20px !important;
+            box-shadow: none;
+        }
+
+        .profile-main-logo {
+            width: 35vw !important;
+            height: 35vw !important;
+            max-width: 140px;
+            min-width: 100px;
+        }
+
+        .name {
+            font-size: 5.5vw !important;
+            max-size: 24px;
+        }
+
+        .title {
+            font-size: 4vw !important;
+            max-size: 18px;
+        }
+
+        .info-text {
+            font-size: 14px !important;
+            word-break: break-word;
+        }
+
+        .info-row {
+            gap: 10px !important;
+        }
+
+        .add-button {
+            padding: 10px 20px !important;
+            font-size: 13px !important;
+            margin-bottom: 25px !important;
+        }
+    }
+
+    html, body {
+        height: 100%;
+        margin: 0;
+    }
+</style>
+
+
+<script>
+    function indirVCF() {
+        // Veritabanından gelen verileri JS değişkenlerine aktarıyoruz
+        const isim = "@Model.Fullname";
+        const unvan = "@Model.Duty";
+        const kurum = "@Model.InstitutionName";
+        const telefon = "@Model.PhoneNumber";
+        const email = "@Model.EmailAdress";
+        const adres = "@Model.Adress @Model.City";
+        const web = "@Model.Website";
+
+        // vCard içeriği - Android ve iOS uyumlu (UTF-8 desteği ile)
+        const vcard = "BEGIN:VCARD\n" +
+                      "VERSION:3.0\n" +
+                      "REV:" + new Date().toISOString() + "\n" +
+                      "FN;CHARSET=UTF-8:" + isim + "\n" +
+                      "ORG;CHARSET=UTF-8:" + kurum + "\n" +
+                      "TITLE;CHARSET=UTF-8:" + unvan + "\n" +
+                      "TEL;TYPE=CELL,VOICE:" + telefon + "\n" +
+                      "EMAIL;TYPE=PREF,INTERNET:" + email + "\n" +
+                      "ADR;TYPE=WORK;CHARSET=UTF-8:;;" + adres + ";;;;\n" +
+                      "URL:" + web + "\n" +
+                      "END:VCARD";
+
+        const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = isim.replace(/\s/g, "_") + ".vcf";
+        document.body.appendChild(a);
+        a.click();
+
+        setTimeout(() => {
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+        }, 100);
+    }
+</script>
